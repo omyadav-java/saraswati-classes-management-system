@@ -1,0 +1,969 @@
+<!-- admin-dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Saraswati Classes Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body { background: #f1f5f9; font-family: 'Inter', sans-serif; }
+        .sidebar { background: #0f172a; min-height: 100vh; color: white; }
+        .sidebar .nav-link { color: #cbd5e1; border-radius: 12px; margin: 4px 0; transition: 0.2s; }
+        .sidebar .nav-link:hover, .sidebar .nav-link.active { background: #1e293b; color: white; }
+        .dashboard-card { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: 0.2s; }
+        .dashboard-card:hover { transform: translateY(-3px); box-shadow: 0 10px 25px -5px rgba(0,0,0,0.1); }
+        .btn-sm-custom { border-radius: 40px; padding: 5px 15px; font-size: 13px; }
+        .table-responsive { background: white; border-radius: 20px; padding: 15px; }
+        .content-section { display: none; }
+        .content-section.active { display: block; }
+        .navbar-brand { font-weight: 800; }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Sidebar -->
+            <div class="col-md-2 px-0 sidebar">
+                <div class="p-4">
+                    <h4 class="mb-4"><i class="fas fa-chalkboard-teacher me-2"></i>Saraswati</h4>
+                    <hr class="opacity-25">
+                    <nav class="nav flex-column">
+                        <a class="nav-link active" href="#" data-section="dashboard"><i class="fas fa-tachometer-alt me-2"></i>Dashboard</a>
+                        <a class="nav-link" href="#" data-section="inquiries"><i class="fas fa-envelope me-2"></i>Inquiries</a>
+                        <a class="nav-link" href="#" data-section="students"><i class="fas fa-users me-2"></i>Students</a>
+                        <a class="nav-link" href="#" data-section="gallery"><i class="fas fa-images me-2"></i>Gallery</a>
+                        <a class="nav-link" href="#" data-section="courses"><i class="fas fa-book me-2"></i>Courses</a>
+                        <a class="nav-link" href="#" data-section="notices"><i class="fas fa-bullhorn me-2"></i>Notices & Stats</a>
+                        <a class="nav-link" href="#" data-section="testimonials"><i class="fas fa-star me-2"></i>Testimonials</a>
+                        <hr class="opacity-25">
+                        <a class="nav-link text-danger" href="/admin-login" id="logoutBtn"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+                        <a class="nav-link" href="/home"><i class="fas fa-globe me-2"></i>View Website</a>
+                    </nav>
+                </div>
+            </div>
+
+            <!-- Main Content -->
+            <div class="col-md-10 p-4">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h2><i class="fas fa-user-shield me-2"></i>Admin Dashboard</h2>
+                    <div><span class="badge bg-primary">Admin: Saraswati Classes</span></div>
+                </div>
+
+                <!-- Dashboard Section -->
+                <div id="dashboardSection" class="content-section active">
+                    <div class="row g-4">
+                        <div class="col-md-3"><div class="dashboard-card text-center"><i class="fas fa-envelope-open-text fs-1 text-primary"></i><h3 id="totalInquiriesCount">0</h3><p>Total Inquiries</p></div></div>
+                        <div class="col-md-3"><div class="dashboard-card text-center"><i class="fas fa-user-graduate fs-1 text-success"></i><h3 id="totalStudentsCount">0</h3><p>Enrolled Students</p></div></div>
+                        <div class="col-md-3"><div class="dashboard-card text-center"><i class="fas fa-images fs-1 text-info"></i><h3 id="totalGalleryCount">0</h3><p>Gallery Photos</p></div></div>
+                        <div class="col-md-3"><div class="dashboard-card text-center"><i class="fas fa-chalkboard fs-1 text-warning"></i><h3 id="totalCoursesCount">4</h3><p>Active Courses</p></div></div>
+                    </div>
+                    <div class="mt-4 dashboard-card"><h5>Recent Inquiries</h5><div id="recentInquiriesTable" class="table-responsive"><table class="table"><thead><tr><th>Student</th><th>Parent</th><th>Mobile</th><th>Standard</th><th>Date</th></tr></thead><tbody id="recentInquiriesBody"></tbody></table></div></div>
+                </div>
+
+                <!-- Inquiries Section -->
+                <div id="inquiriesSection" class="content-section"><h4><i class="fas fa-envelope me-2"></i>All Inquiries</h4><div class="table-responsive mt-3"><table class="table table-bordered"><thead><tr><th>Student</th><th>Parent</th><th>Mobile</th><th>Standard</th><th>Medium</th><th>Status</th><th>Action</th></tr></thead><tbody id="inquiriesTableBody"></tbody></table></div></div>
+
+                <!-- Students Section -->
+                <div id="studentsSection" class="content-section"><h4><i class="fas fa-users me-2"></i>Manage Students</h4><button class="btn btn-primary mb-3" onclick="showAddStudentModal()"><i class="fas fa-plus"></i> Add Student</button><div class="table-responsive"><table class="table table-bordered"><thead><tr><th>ID</th><th>Student Name</th><th>Parent Name</th><th>Standard</th><th>Medium</th><th>Mobile</th><th>Actions</th></tr></thead><tbody id="studentsTableBody"></tbody></table></div></div>
+
+                <!-- Gallery Section -->
+
+<div id="gallerySection"
+class="content-section">
+
+    <h4>
+        <i class="fas fa-images me-2"></i>
+        Gallery Management
+    </h4>
+
+    <form id="uploadForm"
+    enctype="multipart/form-data"
+    class="mb-4">
+
+        <input type="file"
+        id="galleryImage"
+        class="form-control w-50 d-inline"
+        required>
+
+        <button type="submit"
+        class="btn btn-success ms-2">
+
+            Upload Image
+
+        </button>
+
+    </form>
+
+    <div class="row"
+    id="galleryManageContainer">
+
+    </div>
+
+</div>
+<div id="coursesSection" class="content-section">
+
+    <h4>
+        <i class="fas fa-book me-2"></i>
+        Manage Courses
+    </h4>
+
+    <!-- COURSE FORM -->
+
+    <div class="dashboard-card mb-4">
+
+        <input type="hidden"
+        id="courseId">
+
+        <input type="text"
+        id="courseTitle"
+        class="form-control mb-2"
+        placeholder="Course Title">
+
+        <input type="text"
+        id="courseDescription"
+        class="form-control mb-2"
+        placeholder="Course Description">
+
+        <input type="text"
+        id="courseSubjects"
+        class="form-control mb-2"
+        placeholder="Subjects">
+
+        <button class="btn btn-success"
+        onclick="saveCourse()">
+
+            Save Course
+
+        </button>
+
+    </div>
+
+    <!-- COURSE LIST -->
+
+    <div id="coursesManageContainer">
+
+    </div>
+  
+
+</div>
+              <!-- Notices Section -->
+
+<div id="noticesSection" class="content-section">
+
+    <h4>
+        <i class="fas fa-bullhorn me-2"></i>
+        Notice Management
+    </h4>
+
+    <div class="dashboard-card mb-4">
+
+        <input type="hidden" id="noticeId">
+
+        <textarea
+        id="noticeText"
+        class="form-control mb-3"
+        rows="3"
+        placeholder="Enter Notice"></textarea>
+
+        <button
+        class="btn btn-success"
+        onclick="saveNotice()">
+
+            Save Notice
+
+        </button>
+
+    </div>
+
+    <div id="noticeManageContainer"></div>
+  <!-- STATS SECTION -->
+
+<div class="dashboard-card mb-4 mt-4">
+
+    <h5 class="mb-3">
+        Update Website Stats
+    </h5>
+
+    <input type="text"
+    id="statYears"
+    class="form-control mb-2"
+    placeholder="Years Example: 12+">
+
+    <input type="text"
+    id="statStudents"
+    class="form-control mb-2"
+    placeholder="Students Example: 1500+">
+
+    <input type="text"
+    id="statSatisfied"
+    class="form-control mb-2"
+    placeholder="Success Rate Example: 100%">
+
+    <button
+    class="btn btn-primary"
+    onclick="updateStats()">
+
+        Update Stats
+
+    </button>
+
+</div>
+</div>
+                <!-- Testimonials Section -->
+                <div id="testimonialsSection" class="content-section"><h4><i class="fas fa-star me-2"></i>Manage Testimonials</h4><div class="mb-3"><input type="text" id="testiName" class="form-control mb-2" placeholder="Parent/Student Name"><input type="text" id="testiRole" class="form-control mb-2" placeholder="Role (eg: Parent of 5th grader)"><textarea id="testiFeedback" class="form-control mb-2" rows="2" placeholder="Feedback text"></textarea><button class="btn btn-primary" onclick="addTestimonial()">Add Testimonial</button></div><div id="testimonialsManageList"></div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student Modal -->
+    <div class="modal fade" id="studentModal" tabindex="-1"><div class="modal-dialog"><div class="modal-content"><div class="modal-header"><h5>Add/Edit Student</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><input type="hidden" id="editStudentId"><input type="text" id="studentNameInput" class="form-control mb-2" placeholder="Student Name"><input type="text" id="parentNameInput" class="form-control mb-2" placeholder="Parent Name"><input type="text" id="studentStandard" class="form-control mb-2" placeholder="Standard"><input type="text" id="studentMedium" class="form-control mb-2" placeholder="Medium"><input type="text" id="studentMobile" class="form-control mb-2" placeholder="Mobile"></div><div class="modal-footer"><button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button><button class="btn btn-primary" onclick="saveStudent()">Save</button></div></div></div></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Auth check
+        if(localStorage.getItem('admin_logged_in') !== 'true') { window.location.href = '/admin-login'; }
+        // Navigation
+        document.querySelectorAll('.sidebar .nav-link[data-section]').forEach(link => { link.addEventListener('click', function(e) { e.preventDefault(); document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active')); document.getElementById(this.getAttribute('data-section') + 'Section').classList.add('active'); document.querySelectorAll('.sidebar .nav-link').forEach(l => l.classList.remove('active')); this.classList.add('active'); }); });
+        document.getElementById('logoutBtn').addEventListener('click', function(e) { localStorage.removeItem('admin_logged_in'); });
+
+        let studentModal = new bootstrap.Modal(document.getElementById('studentModal'));
+        let currentEditId = null;
+
+        function loadAllData() { loadInquiries(); loadStudents(); loadGalleryManage(); loadCoursesManage(); loadDashboardStats(); loadNoticesAndStats(); loadTestimonialsManage(); }
+        function loadInquiries() {
+
+            fetch('/allAdmissions')
+            .then(response => response.json())
+            .then(inquiries => {
+
+                // ALL INQUIRIES TABLE
+
+                let tbody = document.getElementById('inquiriesTableBody');
+
+                tbody.innerHTML = inquiries.map(inq => `
+
+                    <tr>
+                        <td>${inq.studentName}</td>
+                        <td>${inq.parentName}</td>
+                        <td>${inq.mobile}</td>
+                        <td>${inq.standard}</td>
+                        <td>${inq.medium}</td>
+
+                        <td>
+                            <span class="badge bg-success">
+                                New
+                            </span>
+                        </td>
+
+                        <td>
+                <button class="btn btn-warning btn-sm"
+                onclick="editInquiry(${inq.id},
+                '${inq.studentName}',
+                '${inq.parentName}',
+                '${inq.mobile}',
+                '${inq.standard}',
+                '${inq.medium}',
+                '${inq.address}')">
+
+                    Edit
+
+                </button>
+
+                <button class="btn btn-danger btn-sm"
+                onclick="deleteInquiry(${inq.id})">
+
+                    Delete
+
+                </button>
+                        </td>
+                    </tr>
+
+                `).join('');
+
+
+
+                // RECENT INQUIRIES
+
+                let recentBody =
+                document.getElementById('recentInquiriesBody');
+
+                recentBody.innerHTML =
+                inquiries.slice().reverse().map(inq => `
+
+                    <tr>
+                        <td>${inq.studentName}</td>
+                        <td>${inq.parentName}</td>
+                        <td>${inq.mobile}</td>
+                        <td>${inq.standard}</td>
+                        <td>Today</td>
+                    </tr>
+
+                `).join('');
+
+
+
+                // TOTAL COUNT
+
+                document.getElementById('totalInquiriesCount').innerText =
+                inquiries.length;
+
+            });
+
+        }
+        function deleteInquiry(id) {
+
+            if(confirm("Are you sure to delete?")) {
+
+                fetch('/deleteAdmission/' + id, {
+
+                    method: 'DELETE'
+
+                })
+                .then(response => response.text())
+                .then(data => {
+
+                    alert(data);
+
+                    loadInquiries();
+
+                });
+
+            }
+
+        }
+        function loadStudents() { let students = JSON.parse(localStorage.getItem('saraswati_students') || '[]'); let tbody = document.getElementById('studentsTableBody'); if(tbody) { tbody.innerHTML = students.map((stu, idx) => `<tr><td>${idx+1}</td><td>${stu.studentName}</td><td>${stu.parentName}</td><td>${stu.standard}</td><td>${stu.medium}</td><td>${stu.mobile}</td><td><button class="btn btn-sm btn-warning" onclick="editStudent(${idx})">Edit</button> <button class="btn btn-sm btn-danger" onclick="deleteStudent(${idx})">Delete</button></td></tr>`).join(''); } }
+        function showAddStudentModal() { currentEditId = null; document.getElementById('editStudentId').value = ''; document.getElementById('studentNameInput').value = ''; document.getElementById('parentNameInput').value = ''; document.getElementById('studentStandard').value = ''; document.getElementById('studentMedium').value = ''; document.getElementById('studentMobile').value = ''; studentModal.show(); }
+        function editStudent(idx) { let students = JSON.parse(localStorage.getItem('saraswati_students') || '[]'); let stu = students[idx]; currentEditId = idx; document.getElementById('editStudentId').value = idx; document.getElementById('studentNameInput').value = stu.studentName; document.getElementById('parentNameInput').value = stu.parentName; document.getElementById('studentStandard').value = stu.standard; document.getElementById('studentMedium').value = stu.medium; document.getElementById('studentMobile').value = stu.mobile; studentModal.show(); }
+        function saveStudent() { let students = JSON.parse(localStorage.getItem('saraswati_students') || '[]'); let studentData = { studentName: document.getElementById('studentNameInput').value, parentName: document.getElementById('parentNameInput').value, standard: document.getElementById('studentStandard').value, medium: document.getElementById('studentMedium').value, mobile: document.getElementById('studentMobile').value }; let editId = document.getElementById('editStudentId').value; if(editId !== '') { students[editId] = studentData; } else { students.push(studentData); } localStorage.setItem('saraswati_students', JSON.stringify(students)); studentModal.hide(); loadStudents(); loadDashboardStats(); }
+        function deleteStudent(idx) { let students = JSON.parse(localStorage.getItem('saraswati_students') || '[]'); students.splice(idx,1); localStorage.setItem('saraswati_students', JSON.stringify(students)); loadStudents(); loadDashboardStats(); }
+        function loadGalleryManage() { let images = JSON.parse(localStorage.getItem('saraswati_gallery') || '[]'); let container = document.getElementById('galleryManageContainer'); if(container) { container.innerHTML = images.map((img, idx) => `<div class="col-md-3 mb-3"><img src="${img}" class="img-fluid rounded" style="height:150px;width:100%;object-fit:cover"><button class="btn btn-danger btn-sm mt-2 w-100" onclick="deleteGalleryImage(${idx})">Delete</button></div>`).join(''); } document.getElementById('totalGalleryCount').innerText = images.length; }
+       function deleteCourse(idx) { let courses = JSON.parse(localStorage.getItem('saraswati_courses') || '[]'); courses.splice(idx,1); localStorage.setItem('saraswati_courses', JSON.stringify(courses)); loadCoursesManage(); loadDashboardStats(); }
+        function editCoursePrompt(idx) { let courses = JSON.parse(localStorage.getItem('saraswati_courses') || '[]'); let newTitle = prompt('Enter new title:', courses[idx].title); if(newTitle) courses[idx].title = newTitle; localStorage.setItem('saraswati_courses', JSON.stringify(courses)); loadCoursesManage(); }
+        function loadDashboardStats() { let inquiries = JSON.parse(localStorage.getItem('saraswati_inquiries') || '[]'); let students = JSON.parse(localStorage.getItem('saraswati_students') || '[]'); let gallery = JSON.parse(localStorage.getItem('saraswati_gallery') || '[]'); let courses = JSON.parse(localStorage.getItem('saraswati_courses') || '[]'); document.getElementById('totalInquiriesCount').innerText = inquiries.length; document.getElementById('totalStudentsCount').innerText = students.length; document.getElementById('totalGalleryCount').innerText = gallery.length; document.getElementById('totalCoursesCount').innerText = courses.length || 4; }
+        function loadAllData() {
+
+            loadInquiries();
+            loadStudents();
+            loadGalleryManage();
+            loadCoursesManage();
+            loadDashboardStats();
+            loadTestimonialsManage();
+
+            loadNotices();
+            loadStats();
+            loadNoticesManage();
+        }
+     // LOAD NOTICES
+
+        function loadNoticesManage() {
+
+            fetch('/allNotices')
+
+            .then(response => response.json())
+
+            .then(notices => {
+
+                let container =
+                document.getElementById(
+                'noticeManageContainer'
+                );
+
+                container.innerHTML =
+                notices.map(notice => `
+
+                    <div class="dashboard-card mb-3">
+
+                        <p>${notice.noticeText}</p>
+
+                        <button
+                        class="btn btn-warning btn-sm"
+
+                        onclick="editNotice(
+                        ${notice.id},
+                        '${notice.noticeText}'
+                        )">
+
+                            Edit
+
+                        </button>
+
+                        <button
+                        class="btn btn-danger btn-sm"
+
+                        onclick="deleteNotice(
+                        ${notice.id}
+                        )">
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                `).join('');
+
+            });
+
+        }
+
+
+
+        // SAVE NOTICE
+
+       function saveNotice() {
+
+    let id =
+    document.getElementById('noticeId').value;
+
+    let text =
+    document.getElementById('noticeText').value;
+
+    let noticeData = {
+        noticeText: text
+    };
+
+    if(id && id.trim() !== '') {
+        noticeData.id = parseInt(id);
+    }
+
+    fetch('/saveNotice', {
+
+        method: 'POST',
+
+        headers: {
+            'Content-Type': 'application/json'
+        },
+
+        body: JSON.stringify(noticeData)
+
+    })
+
+    .then(response => response.text())
+
+    .then(data => {
+
+        alert(data);
+
+        document.getElementById('noticeId').value = '';
+
+        document.getElementById('noticeText').value = '';
+
+        loadNoticesManage();
+
+    });
+
+}
+
+
+
+        // EDIT NOTICE
+
+        function editNotice(id, text) {
+
+            document.getElementById(
+            'noticeId').value = id;
+
+            document.getElementById(
+            'noticeText').value = text;
+
+        }
+
+
+
+        // DELETE NOTICE
+
+        function deleteNotice(id) {
+
+            if(confirm("Delete this notice?")) {
+
+                fetch('/deleteNotice/' + id, {
+
+                    method: 'DELETE'
+
+                })
+
+                .then(response => response.text())
+
+                .then(data => {
+
+                    alert(data);
+
+                    loadNoticesManage();
+
+                });
+
+            }
+
+        }
+        function loadNotices() {
+
+            fetch('/allNotices')
+
+            .then(response => response.json())
+
+            .then(notices => {
+
+                let textarea =
+                document.getElementById('noticeText');
+
+                textarea.value = notices.map(
+                    n => n.noticeText
+                ).join('\n');
+
+            });
+
+        } function updateNotices() {
+
+            let text =
+            document.getElementById('noticeText').value;
+
+            fetch('/updateNotice', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+
+                    noticeText: text
+
+                })
+
+            })
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                alert(data);
+
+            });
+
+        }
+        
+        function updateStats() {
+
+            let years =
+            document.getElementById('statYears').value;
+
+            let students =
+            document.getElementById('statStudents').value;
+
+            let successRate =
+            document.getElementById('statSatisfied').value;
+
+            fetch('/saveStats', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify({
+
+                    years: years,
+                    students: students,
+                    successRate: successRate
+
+                })
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                alert("Stats Updated");
+
+            });
+
+        }
+        function loadStats() {
+
+            fetch('/getStats')
+
+            .then(response => response.json())
+
+            .then(stats => {
+
+                if(stats.length > 0) {
+
+                    let latest = stats[stats.length - 1];
+
+                    document.getElementById('statYears').value =
+                    latest.years;
+
+                    document.getElementById('statStudents').value =
+                    latest.students;
+
+                    document.getElementById('statSatisfied').value =
+                    latest.successRate;
+                }
+
+            });
+
+        }
+     // LOAD TESTIMONIALS
+
+        function loadTestimonialsManage() {
+
+            fetch('/allTestimonials')
+
+            .then(response => response.json())
+
+            .then(testimonials => {
+
+                let container =
+                document.getElementById(
+                'testimonialsManageList'
+                );
+
+                container.innerHTML =
+                testimonials.map(t => `
+
+                    <div class="dashboard-card mb-2 p-3">
+
+                        <b>${t.name}</b>
+                        (${t.role})
+
+                        <br>
+
+                        "${t.feedback}"
+
+                        <br><br>
+
+                        <button
+                        class="btn btn-sm btn-danger"
+
+                        onclick="deleteTestimonial(${t.id})">
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                `).join('');
+
+            });
+
+        }
+
+
+
+        // ADD TESTIMONIAL
+
+        function addTestimonial() {
+
+            let data = {
+
+                name:
+                document.getElementById(
+                'testiName').value,
+
+                role:
+                document.getElementById(
+                'testiRole').value,
+
+                feedback:
+                document.getElementById(
+                'testiFeedback').value
+            };
+
+            fetch('/saveTestimonial', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify(data)
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                alert("Testimonial Added");
+
+                document.getElementById(
+                'testiName').value = '';
+
+                document.getElementById(
+                'testiRole').value = '';
+
+                document.getElementById(
+                'testiFeedback').value = '';
+
+                loadTestimonialsManage();
+
+            });
+
+        }
+
+
+
+        // DELETE TESTIMONIAL
+
+        function deleteTestimonial(id) {
+
+            if(confirm("Delete testimonial?")) {
+
+                fetch('/deleteTestimonial/' + id, {
+
+                    method: 'DELETE'
+
+                })
+
+                .then(response => response.text())
+
+                .then(data => {
+
+                    alert(data);
+
+                    loadTestimonialsManage();
+
+                });
+
+            }
+
+        }
+        function addCourse() {
+
+            let courseData = {
+
+                title:
+                document.getElementById(
+                'courseTitle').value,
+
+                description:
+                document.getElementById(
+                'courseDescription').value,
+
+                subjects:
+                document.getElementById(
+                'courseSubjects').value
+            };
+
+            fetch('/addCourse', {
+
+                method: 'POST',
+
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+
+                body: JSON.stringify(courseData)
+
+            })
+
+            .then(response => response.json())
+
+            .then(data => {
+
+                alert("Course Added ✅");
+
+                loadCoursesManage();
+
+            });
+
+        }
+
+        function loadCoursesManage() {
+
+            fetch('/allCourses')
+
+            .then(response => response.json())
+
+            .then(courses => {
+
+                let container =
+                document.getElementById(
+                'coursesManageContainer'
+                );
+
+                container.innerHTML =
+                courses.map(course => `
+
+                    <div class="dashboard-card mb-3">
+
+                        <h5>${course.title}</h5>
+
+                        <p>${course.description}</p>
+
+                        <small>
+                            Subjects:
+                            ${course.subjects}
+                        </small>
+
+                        <br><br>
+
+                        <button
+                        class="btn btn-danger btn-sm"
+
+                        onclick="deleteCourse(${course.id})">
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                `).join('');
+
+            });
+
+        }
+
+        function deleteCourse(id) {
+
+            fetch('/deleteCourse/' + id, {
+
+                method: 'DELETE'
+
+            })
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                alert(data);
+
+                loadCoursesManage();
+
+            });
+
+        }
+        // IMAGE UPLOAD
+
+        document.getElementById('uploadForm')
+        .addEventListener('submit', function(e) {
+
+            e.preventDefault();
+
+            let formData = new FormData();
+
+            let file =
+            document.getElementById('galleryImage')
+            .files[0];
+
+            formData.append('image', file);
+
+            fetch('/uploadImage', {
+
+                method: 'POST',
+
+                body: formData
+
+            })
+
+            .then(response => response.text())
+
+            .then(data => {
+
+                alert(data);
+
+                loadGalleryManage();
+
+            });
+
+        });
+
+
+
+        // LOAD GALLERY IMAGES
+
+        function loadGalleryManage() {
+
+            fetch('/allImages')
+
+            .then(response => response.json())
+
+            .then(images => {
+
+                let container =
+                document.getElementById(
+                'galleryManageContainer'
+                );
+
+                container.innerHTML =
+                images.map(img => `
+
+                    <div class="col-md-3 mb-3">
+
+                        <div class="card shadow-sm">
+
+                            <img src="/uploads/${img.imageName}"
+
+                            class="card-img-top"
+
+                            style="
+                            height:200px;
+                            object-fit:cover;">
+
+                            <div class="card-body">
+
+                                <button
+                                class="btn btn-danger w-100"
+                                onclick="deleteImage(${img.id})">
+
+                                    Delete
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                `).join('');
+
+
+
+                document.getElementById(
+                'totalGalleryCount'
+                ).innerText = images.length;
+
+            });
+
+        }
+
+
+
+        // DELETE IMAGE
+
+        function deleteImage(id) {
+
+            if(confirm("Delete this image?")) {
+
+                fetch('/deleteImage/' + id, {
+
+                    method: 'DELETE'
+
+                })
+
+                .then(response => response.text())
+
+                .then(data => {
+
+                    alert(data);
+
+                    loadGalleryManage();
+
+                });
+
+            }
+
+        }
+        loadAllData();
+    </script>
+</body>
+</html>

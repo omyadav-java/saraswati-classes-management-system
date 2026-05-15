@@ -1,0 +1,184 @@
+<!-- home.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saraswati Classes | Home - Nursery to 7th | English & Marathi Medium</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #fefefe; overflow-x: hidden; }
+        h1, h2, h3, h4, .nav-link, .btn { font-family: 'Poppins', sans-serif; }
+        :root { --primary: #1e3a8a; --secondary: #f59e0b; --accent: #06b6d4; --light-bg: #f0f9ff; }
+        .navbar { transition: all 0.3s ease; background: rgba(255,255,255,0.96); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0,0,0,0.03); }
+        .btn-primary-custom { background: var(--primary); color: white; padding: 12px 28px; border-radius: 40px; font-weight: 600; transition: all 0.3s; border: none; box-shadow: 0 8px 14px -6px rgba(30,58,138,0.2); }
+        .btn-primary-custom:hover { background: #0f2b6d; transform: translateY(-3px); }
+        .btn-outline-custom { border: 2px solid var(--primary); background: transparent; color: var(--primary); border-radius: 40px; padding: 10px 26px; font-weight: 600; transition: 0.25s; }
+        .btn-outline-custom:hover { background: var(--primary); color: white; transform: translateY(-2px); }
+        .hero-section { background: linear-gradient(135deg, #eef2ff 0%, #ffffff 100%); padding: 5rem 0 4rem 0; position: relative; overflow: hidden; }
+        .hero-section::before { content: "✏️📚"; font-size: 220px; opacity: 0.05; position: absolute; bottom: -40px; right: -40px; pointer-events: none; }
+        .badge-medium { background: #e0f2fe; color: #0369a1; font-weight: 600; padding: 6px 14px; border-radius: 40px; font-size: 0.8rem; }
+        .section-title { font-size: 2.5rem; font-weight: 800; color: var(--primary); position: relative; display: inline-block; }
+        .section-title:after { content: ''; position: absolute; bottom: -12px; left: 0; width: 70px; height: 4px; background: var(--secondary); border-radius: 4px; }
+        .floating-wa { position: fixed; bottom: 24px; right: 24px; background: #25D366; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 30px; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.2); z-index: 99; transition: all 0.2s; text-decoration: none; }
+        .floating-wa:hover { transform: scale(1.08); background: #20b85f; color: white; }
+        .footer { background: #0f172a; color: #cbd5e1; }
+        .notice-ticker { background: #fffbeb; border-left: 5px solid var(--secondary); padding: 12px 20px; border-radius: 60px; }
+        .stat-card { background: white; border-radius: 20px; padding: 20px; text-align: center; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05); transition: 0.3s; }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-number { font-size: 2.5rem; font-weight: 800; color: var(--primary); }
+        .admin-link { position: fixed; bottom: 20px; left: 20px; background: #1e293b; color: white; padding: 8px 16px; border-radius: 30px; font-size: 12px; text-decoration: none; z-index: 99; opacity: 0.6; }
+        .admin-link:hover { opacity: 1; color: white; background: var(--primary); }
+        @media (max-width: 768px) { .hero-section { text-align: center; } .section-title { font-size: 1.9rem; } }
+        .hero-image { width: 100%; max-width: 600px; height: 420px; object-fit: cover; border-radius: 40px; }
+    </style>
+</head>
+<body>
+
+<a href="https://wa.me/919503040252?text=Hello%2C%20I%20want%20admission%20inquiry" class="floating-wa" target="_blank"><i class="fab fa-whatsapp"></i></a>
+<a href="/admin-login" class="admin-link"><i class="fas fa-user-shield me-1"></i> Admin</a>
+
+<nav class="navbar navbar-expand-lg sticky-top py-3">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-3" href="home.html" style="color: var(--primary);"><i class="fas fa-chalkboard-teacher me-2" style="color: var(--secondary);"></i>Saraswati Classes</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarMain">
+             <ul class="navbar-nav ms-auto mb-2 mb-lg-0 gap-2">
+                <li class="nav-item"><a class="nav-link fw-semibold active" href="/home">Home</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold" href="/about">About</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold" href="/courses">Courses</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold" href="/facilities">Facilities</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold" href="/gallery">Gallery</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold" href="/admission">Admission</a></li>
+                <li class="nav-item"><a class="nav-link fw-semibold" href="/contact">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+            <div class="col-lg-6" data-aos="fade-right">
+                <span class="badge-medium"><i class="fas fa-language me-1"></i> English & Marathi Medium</span>
+                <h1 class="display-4 fw-bold mt-3" style="color: #0c4a6e;">Best Coaching Classes for <span style="color: var(--secondary);">Nursery to 7th Standard</span></h1>
+                <p class="lead text-secondary mt-3">Personal Attention | Small Batches | All Subjects Covered | Experienced Teachers</p>
+                <div class="d-flex gap-3 mt-4 flex-wrap">
+                    <a href="/admission" class="btn btn-primary-custom"><i class="fas fa-graduation-cap me-2"></i>Enroll Now</a>
+                    <a href="/contact" class="btn btn-outline-custom"><i class="fas fa-phone-alt me-2"></i>Contact Us</a>
+                </div>
+                <div class="row mt-5 g-3">
+                    <div class="col-sm-4"><i class="fas fa-clock text-primary me-2"></i> Mon–Sat <br> <strong>4:00 PM – 8:00 PM</strong></div>
+                    <div class="col-sm-4"><i class="fas fa-users text-primary me-2"></i> Small Batch <br> <strong>1:1 Attention</strong></div>
+                    <div class="col-sm-4"><i class="fas fa-book-open text-primary me-2"></i> All Subjects <br> <strong>Worksheets + Tests</strong></div>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center" data-aos="fade-left">
+                <img src="/images/learning.png"
+                     class="img-fluid rounded-4 shadow-lg hero-image"
+                     alt="kids learning">
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container mt-4">
+    <div class="notice-ticker d-flex align-items-center gap-3 flex-wrap" id="liveNoticeBoard">
+        <i class="fas fa-bullhorn fs-4" style="color: var(--secondary);"></i>
+        <span class="fw-bold">📢 Notice Board:</span>
+        <marquee behavior="scroll" direction="left" scrollamount="4" width="75%" class="text-dark" id="noticeMarquee">✨ New Batch starting from June 1st | ✨ Holiday on 15th August | ✨ Weekly test every Saturday | ✨ Scholarship quiz coming soon!</marquee>
+    </div>
+</div>
+
+<section class="py-5">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up"><h2 class="section-title">Why Saraswati Classes?</h2></div>
+        <div class="row g-4">
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in"><div class="stat-card"><div class="stat-number" id="statsYears">12+</div><p class="fw-bold">Years of Excellence</p><small class="text-secondary">Trusted since 2012</small></div></div>
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="100"><div class="stat-card"><div class="stat-number" id="statsStudents">1500+</div><p class="fw-bold">Students Trained</p><small class="text-secondary">Successful alumni</small></div></div>
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="200"><div class="stat-card"><div class="stat-number" id="statsSatisfied">100%</div><p class="fw-bold">Satisfied Parents</p><small class="text-secondary">Positive feedback</small></div></div>
+            <div class="col-md-3 col-sm-6" data-aos="zoom-in" data-aos-delay="300"><div class="stat-card"><div class="stat-number">8:1</div><p class="fw-bold">Student-Teacher Ratio</p><small class="text-secondary">Personal attention</small></div></div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5" style="background: var(--light-bg);">
+    <div class="container">
+        <div class="text-center mb-5" data-aos="fade-up"><h2 class="section-title">What Parents Say</h2></div>
+        <div class="row g-4" id="testimonialsContainer"></div>
+    </div>
+</section>
+
+<footer class="footer pt-5 pb-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4"><h5 class="text-white">Saraswati Classes</h5><p>Nursery to 7th | English & Marathi Medium | All Subjects | Small batches since 2012</p></div>
+        
+            <div class="col-md-4"><h5 class="text-white">Contact Info</h5><p><i class="fas fa-map-marker-alt me-2"></i> plot no 17 ahire colony saambhaji nagar degoan new MIDC Satara<br><i class="fas fa-phone me-2"></i> 9503040252<br><i class="fas fa-envelope me-2"></i> info@saraswaticlasses.com</p></div>
+        </div>
+        <hr class="mt-4 opacity-25"><div class="text-center pt-2 small">© 2025 Saraswati Classes – Excellence in Education. All Rights Reserved.</div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+
+AOS.init({ duration: 800, once: true });
+
+// LOAD NOTICES
+function loadNotices() {
+    fetch('/allNotices')
+    .then(response => response.json())
+    .then(notices => {
+        let marquee = document.getElementById('noticeMarquee');
+        if(notices.length > 0) {
+            marquee.innerText = notices.map(n => n.noticeText).join(' | ');
+        }
+    });
+}
+
+// LOAD STATS
+function loadStats() {
+    fetch('/getStats')
+    .then(response => response.json())
+    .then(stats => {
+        if(stats.length > 0) {
+            let latest = stats[stats.length - 1];
+            document.getElementById('statsYears').innerText = latest.years;
+            document.getElementById('statsStudents').innerText = latest.students;
+            document.getElementById('statsSatisfied').innerText = latest.successRate;
+        }
+    });
+}
+
+//LOAD TESTIMONIALS
+function loadTestimonials() {
+    fetch('/allTestimonials')
+    .then(response => response.json())
+    .then(testimonials => {
+        let container = document.getElementById('testimonialsContainer');
+        container.innerHTML = testimonials.map(t => `
+            <div class="col-md-4">
+                <div class="card-hover p-4 bg-white rounded-4 shadow-sm">
+                    <i class="fas fa-star text-warning mb-3 fs-4"></i>
+                    <p class="fst-italic">"${t.feedback}"</p>
+                    <h5 class="mt-3">- ${t.name}</h5>
+                    <small>${t.role}</small>
+                </div>
+            </div>
+        `).join('');
+    });
+}
+
+loadTestimonials();
+loadNotices();
+loadStats();
+
+</script>
+</body>
+</html>
