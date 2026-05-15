@@ -135,4 +135,8 @@ https://github.com/omyadav-java
 
 ## 📄 License
 
+<<<<<<< HEAD
 This project is developed for educational and portfolio purposes.
+=======
+This project is developed for educational and portfolio purposes.
+>>>>>>> 0ec8d556084e56488ca55f3ca8f43c4663fa6a5b
